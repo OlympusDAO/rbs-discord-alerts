@@ -35,6 +35,10 @@ jobs:
           # The action matches existing comments by marker alone.
           single_comment: false
 
+      # Enforce the CLI exit status even if the reporter cannot classify its output.
+      - name: Enforce pnpm audit exit status
+        run: pnpm audit --audit-level moderate
+
   read_only_audit:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
     permissions:
